@@ -2,7 +2,7 @@
 
 FastAPI + React + SQLite. The dashboard displays actual observations from this laptop. There are no simulation buttons, seeded records, sample endpoints, lab login endpoints, sample assets, manual log uploads, or file/folder monitors.
 
-## Exact Windows Lenovo setup
+## Exact Windows  setup
 
 1. Extract the entire ZIP to a local folder, such as `C:\Network-Knight`. Do not run inside the ZIP.
 2. Install **Python 3.11 or newer** with the Windows `py` launcher from https://www.python.org/downloads/windows/ . Open a new PowerShell window and check `py -3 --version`.
