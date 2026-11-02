@@ -1,6 +1,6 @@
 # Project documentation
 
-For current installation and runtime behavior, use [the alpha build README](../network_knight_alphabuild1/README.md). The documents below preserve the project's design and planning history; they are not a replacement for those operating instructions.
+For current installation and runtime behavior, use [the alpha build README](../network_knight_alphabuild2/README.md). The documents below preserve the project's design and planning history; they are not a replacement for those operating instructions.
 
 ## Reports
 

@@ -1,6 +1,6 @@
 # Historical source material
 
-The supported runnable application is [network_knight_alphabuild1](../network_knight_alphabuild1/README.md).
+The supported runnable application is [network_knight_alphabuild2](../network_knight_alphabuild2/README.md).
 
 ## Starter archives
 
