@@ -1,6 +1,10 @@
 # Project documentation
 
-For current installation and runtime behavior, use [the alpha build README](../network_knight_alphabuild2/README.md). The documents below preserve the project's design and planning history; they are not a replacement for those operating instructions.
+For current installation and runtime behavior, use [the alpha build README](../network_knight_alphabuild2/README.md). The FAQ explains the current build. The other documents below preserve the project's design and planning history; they are not a replacement for those operating instructions.
+
+## Current build FAQ
+
+- [AlphaBuild 2 professor FAQ (Word)](reports/Network_Knight_AlphaBuild2_Professor_FAQ.docx): 73 questions covering architecture, real collection, detection, security, setup, testing, limitations and future work, with three explanatory diagrams.
 
 ## Reports
 
