@@ -1,8 +1,8 @@
 # Project documentation
 
-For current installation and runtime behavior, use [the alpha build README](../network_knight_alphabuild2/README.md). The FAQ explains the current build. The other documents below preserve the project's design and planning history; they are not a replacement for those operating instructions.
+For current installation and runtime behavior, use the [AlphaBuild 4 README](../network_knight_alphabuild4/README.md), [architecture and requirement mapping](../network_knight_alphabuild4/ARCHITECTURE.md), and [verification report](../network_knight_alphabuild4/VERIFICATION.md). The older FAQ and documents below preserve previous builds and planning history; they are not a replacement for the current operating instructions.
 
-## Current build FAQ
+## Earlier build FAQ
 
 - [AlphaBuild 2 professor FAQ (Word)](reports/Network_Knight_AlphaBuild2_Professor_FAQ.docx): 73 questions covering architecture, real collection, detection, security, setup, testing, limitations and future work, with three explanatory diagrams.
 
@@ -20,4 +20,6 @@ For current installation and runtime behavior, use [the alpha build README](../n
 
 ## Planning
 
+- [Revised requirements (Word)](planning/Network_Knight_Revised_Requirements.docx): consolidated requirements responding to professor feedback, with proposed acceptance checks and an AI data/training plan.
+- [Team project tracker](planning/PROJECT_TRACKER.md): review statuses, fall evidence and spring acceptance targets.
 - [Original project overview](planning/PROJECT_OVERVIEW.md): goals, proposed architecture, project team and roadmap preserved from the former root README.

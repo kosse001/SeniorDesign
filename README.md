@@ -1,55 +1,68 @@
 # Network Knight
 
-Local cybersecurity monitoring senior design project at Gannon University.
+Cybersecurity monitoring senior design project at Gannon University, built with **FastAPI, React and SQLite**.
 
-**Current runnable version: [network_knight_alphabuild3](network_knight_alphabuild3/).** This build uses FastAPI, React and SQLite to monitor actual Windows events and Microsoft Defender/Windows Firewall status. It contains no simulated dashboard data or log generators. AI assistance remains a future project direction.
+**Current runnable release: [AlphaBuild 4](network_knight_alphabuild4/).** It collects genuine operating-system events and protection observations, applies detection rules, and shows alerts with their supporting evidence. No simulated dashboard logs, shared default password or trained AI model are bundled.
 
-## Start the current build
+## What changed in AlphaBuild 4
 
-1. Open [the setup and operating instructions](network_knight_alphabuild3/README.md).
-2. Install Python as described there, then run **`Start-Network-Knight.cmd`** inside `network_knight_alphabuild3/`. It checks/installs dependencies and starts the server and both collectors together. Run as administrator for Windows Security log access.
-3. Open http://127.0.0.1:8787/ and check System status and Data Sources for actual collector health.
+Compared with the earlier local Windows builds, this release adds:
 
-The built React dashboard is included. Node.js is only needed when rebuilding the frontend. See [verification results and limits](network_knight_alphabuild3/VERIFICATION.md).
+- **Multiple-computer monitoring:** individual Windows and Linux agents with enrollment credentials, encrypted remote delivery, disk queues and retry deduplication. Remote computers can use a reachable private-network/VPN route; HTTPS setup is required.
+- **Recognizable device names:** names such as “Emily's Laptop” appear with operating system, connection status and last contact. A unique enrollment ID and credential identify each device internally; the system does not rely on a user recognizing a MAC address.
+- **Company accounts and permissions:** separate company data, sign-in, viewer/analyst/admin roles, and administrator-only management enforced by the backend. Windows elevation still controls OS log access.
+- **Device health and response deadlines:** missed-contact, source-silence, collection-error and backlog reporting, recovery history, plus configurable acknowledgement/resolution deadlines. Dashboard escalation works locally; email requires SMTP configuration.
+- **Improved investigation:** clearer log and alert screens, filters and paging, focused browser-session views, nondeleting administrator session resets, linked evidence, assignment, notes and distinct Acknowledge / Resolve / Reopen actions.
+- **Evidence exchange and reports:** versioned normalized JSON import/export, explicitly labeled imported history, and plain-language reports with stated scope and limits.
+- **Rule and AI workflows:** versioned detection rules, enable/disable controls, device scoping, backtesting and rollback; optional local Ollama explanations and scheduled rule proposals; a trainable normal-activity anomaly baseline with explicit activation and evaluation support.
+
+**AI is optional and starts unconfigured.** No language model is installed by the build. Deterministic security rules operate without it. The implemented anomaly baseline uses median/MAD statistics; it is not a trained Isolation Forest or an evaluated threat classifier. Model selection, genuine labeled-data evaluation and real inference validation remain project work.
+
+## Start the current build on Windows
+
+1. Install Python 3.11 or 3.12 with the Windows Python launcher, then extract the repository.
+2. If an older Network Knight server is using port 8787, stop that terminal with Ctrl+C. Keep its database.
+3. Open `network_knight_alphabuild4/` and run **Start-Network-Knight.cmd**. Use **Run as administrator** for Windows Security log access. First setup needs internet to install Python dependencies.
+4. On the first launch, create your company and administrator account in the terminal. Sign in at **http://127.0.0.1:8787/** when the browser opens.
+5. Open **Devices** to check this computer's actual collection health. Keep the terminal open while monitoring.
+
+The production React dashboard is included; Node.js is only needed to rebuild it. Dashboard admin access comes from your signed-in role, not from terminal elevation. Closing the browser does not stop monitoring. This release does not install a Windows boot service; start it again after a restart.
+
+Read the [full setup guide](network_knight_alphabuild4/README.md) for second-computer enrollment, HTTPS/private-network configuration, Linux agents, separate collector controls, local AI, email and backups. AlphaBuild 4 uses a separate database and does not automatically migrate older evidence.
+
+## Verification and remaining lab work
+
+The release's [November 27, 2026 verification report](network_knight_alphabuild4/VERIFICATION.md) records **22 passing Python tests**, Windows parser checks, a production frontend build, seven authenticated browser screens and mobile layout checks. An isolated HTTPS test collected **154 genuine Windows events** and read real Defender/firewall state. Windows Security-channel access was denied under the test account and correctly reported as degraded.
+
+These results do **not** establish a successful second-physical-computer or cross-network trial, real Linux journal collection, external email delivery, live language-model output quality, trained-model threat accuracy or the project's throughput/latency targets. Those need the configured lab and recorded acceptance results. This is a senior-design alpha, not a production-ready multi-company service.
+
+For implementation details and the professor's requirements, see the [architecture and requirement mapping](network_knight_alphabuild4/ARCHITECTURE.md), [revised requirements (Word)](docs/planning/Network_Knight_Revised_Requirements.docx), and [team project tracker](docs/planning/PROJECT_TRACKER.md). The tracker retains the team's review statuses; publishing this build does not automatically mark those acceptance targets complete.
 
 ## Build versions
 
-- [Alpha build 3](network_knight_alphabuild3/): current build with session logs, administrator-approved session resets and workstation-lock detection.
-- [Alpha build 2](network_knight_alphabuild2/): earlier build with unified setup/startup, system status, notifications and saved component controls.
-- [Alpha build 1](network_knight_alphabuild1/): previous build, preserved unchanged.
+| Release | Scope |
+| --- | --- |
+| [AlphaBuild 4](network_knight_alphabuild4/) | Current release: enrolled agents, company access, health/SLA notifications, investigation, reports, rule management and optional AI integration. |
+| [AlphaBuild 3](network_knight_alphabuild3/) | Earlier local Windows build with session logs, administrator-approved resets and workstation-lock detection. |
+| [AlphaBuild 2](network_knight_alphabuild2/) | Unified startup, system status, notifications and saved component controls. |
+| [AlphaBuild 1](network_knight_alphabuild1/) | Initial local monitoring release, preserved for reference. |
+
+Earlier numbered builds are preserved unchanged. AlphaBuild 4 is the same release published in the personal project repository at commit `c0dca4943e270a5c0a9e91a1329e3285fd2be683`.
 
 ## Repository guide
 
 | Location | Contents |
 | --- | --- |
-| [network_knight_alphabuild3/](network_knight_alphabuild3/) | Current application, launchers, collectors, tests and built dashboard |
-| [docs/reports/](docs/reports/) | Design reports, final report and team guide |
-| [docs/design/](docs/design/) | Earlier system design document and diagrams in PNG/SVG formats |
-| [docs/planning/](docs/planning/) | Original project overview, objectives and proposed roadmap |
-| [assets/screenshots/](assets/screenshots/) | Earlier demonstration screenshots |
-| [archive/starters/](archive/starters/) | Original source/starter ZIPs retained for reference |
-| [archive/prototypes/](archive/prototypes/) | Earlier HTML and local-build placeholder files |
+| [network_knight_alphabuild4/](network_knight_alphabuild4/) | Current source, launchers, agents, tests, built dashboard and operating instructions |
+| [docs/](docs/) | Documentation index and historical project material |
+| [docs/reports/](docs/reports/) | Reports, earlier professor FAQ and team guide |
+| [docs/design/](docs/design/) | Earlier system design and diagrams |
+| [docs/planning/](docs/planning/) | Project overview, revised requirements and team tracker |
+| [assets/screenshots/](assets/screenshots/) | Historical demonstration screenshots |
+| [archive/starters/](archive/starters/) | Original source/starter ZIPs |
+| [archive/prototypes/](archive/prototypes/) | Earlier prototypes and placeholder files |
 
-```text
-SeniorDesign/
-├── README.md
-├── network_knight_alphabuild3/   # Current runnable system
-├── network_knight_alphabuild1/   # Previous build, preserved
-├── docs/
-│   ├── README.md
-│   ├── reports/
-│   ├── design/
-│   │   └── diagrams/
-│   └── planning/
-├── assets/
-│   └── screenshots/
-└── archive/
-    ├── README.md
-    ├── starters/
-    └── prototypes/
-```
-
-Reports, earlier designs, screenshots and starter archives may describe previous implementations or planned capabilities. For the behavior of the current build, use its own README and verification file. Local logs, databases, collector keys and installed dependencies must remain outside Git.
+Historical reports, designs and screenshots may describe previous implementations or proposed features. Use the current release's README, architecture and verification report for implemented behavior. Keep local logs, databases, credentials, private certificate keys, environment files and installed dependencies out of GitHub.
 
 ## Team
 
