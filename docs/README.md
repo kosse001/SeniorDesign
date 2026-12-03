@@ -1,6 +1,8 @@
 # Project documentation
 
-For current installation and runtime behavior, use the [AlphaBuild 4 README](../network_knight_alphabuild4/README.md), [architecture and requirement mapping](../network_knight_alphabuild4/ARCHITECTURE.md), and [verification report](../network_knight_alphabuild4/VERIFICATION.md). The older FAQ and documents below preserve previous builds and planning history; they are not a replacement for the current operating instructions.
+For current installation and runtime behavior, use the [AlphaBuild 5 README](../network_knight_alphabuild5/README.md), [architecture and requirement mapping](../network_knight_alphabuild5/ARCHITECTURE.md), and [verification report](../network_knight_alphabuild5/VERIFICATION.md). The older FAQ and documents below preserve previous builds and planning history; they are not a replacement for the current operating instructions.
+
+See the [closed-network deployment guide](../network_knight_alphabuild5/CLOSED_NETWORK.md) for one central server and 8–9 endpoint agents, offline installation and migration.
 
 ## Earlier build FAQ
 
