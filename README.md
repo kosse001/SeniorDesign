@@ -4,17 +4,40 @@
 
 Network Knight is a Gannon University senior-design project built with FastAPI, React and SQLite. **Beta 2 is the current Windows installer build.**
 
-## Start here
+## Project directory — where do I go?
 
-### [Download Network Knight Beta 2 for Windows](https://github.com/kosse001/SeniorDesign/raw/refs/heads/main/downloads/Network-Knight-Beta-2.zip)
+**First time here? [Download Beta 2 for Windows](https://github.com/kosse001/SeniorDesign/raw/refs/heads/main/downloads/Network-Knight-Beta-2.zip), extract it, then run `01 - INSTALL NETWORK KNIGHT.exe`.** This is the complete installation package.
 
-One download includes the installer, its runtime and instructions. First-time users should use this link; **Code → Download ZIP** includes the development repository and all historical builds.
+| What you want to do | Where to click | What you will find / do next |
+| --- | --- | --- |
+| **Install the software** | **[downloads — INSTALLER](downloads/)** | Download `Network-Knight-Beta-2.zip`. Extract All, then run the numbered installer. This is the starting point for users and testers. |
+| **Learn how to use it** | **[User instructions](app/README.md#how-to-use)** | Open the dashboard, find logs, investigate alerts, check computers and start/stop monitoring. |
+| **Read or change the code** | **[app — CURRENT SOURCE CODE](app/)** | Beta 2's frontend, backend, agent and installer code. Start with its README and source map. You do not need to open code files to install the software. |
+| **Find reports and project documents** | **[docs — PROJECT DOCUMENTS](docs/)** | An index of setup guides, reports, diagrams and planning material. Open `docs/README.md` to choose a document. |
+| **Find an old version** | **[archive — OLD VERSIONS](archive/)** | Previous alpha builds, the original AI beta, screenshots and prototypes. These are historical files, not the current installer. |
 
-**[Setup and troubleshooting](app/QUICK_START.md)** · **[What's new](app/CHANGELOG.md)** · **[Test results and limitations](app/INSTALLER_VERIFICATION.md)**
+### The four folders at a glance
+
+```text
+Network Knight (this repository)
+├── downloads/   INSTALL IT — current Beta 2 download
+├── app/         DEVELOP IT — current Beta 2 program code
+├── docs/        READ ABOUT IT — reports, guides and planning
+├── archive/     LOOK BACK — older builds and project history
+└── README.md    YOU ARE HERE — project homepage and directions
+```
+
+**Normal user:** download → extract → install → open Network Knight → use the browser dashboard.
+
+**Developer:** open `app/` → read its [README](app/README.md) → use the [source map](app/SOURCE%20MAP.md) to find the code you need.
+
+**Need help?** [Installation and troubleshooting](app/QUICK_START.md) · [Connect another computer](app/QUICK_START.md#additional-computers-on-the-lab-network) · [What's new in Beta 2](app/CHANGELOG.md)
+
+Use the Beta 2 download above for installation. GitHub's green **Code → Download ZIP** downloads the whole repository, including old versions and developer files.
 
 ## How to install
 
-1. Download Beta 2 above. Right-click the ZIP → **Extract All**.
+1. Download Beta 2 using the link in the directory above. Right-click the ZIP → **Extract All**.
 2. Open the extracted folder. Double-click **01 - INSTALL NETWORK KNIGHT** (type: Application; Windows may hide `.exe`).
 3. Follow setup and keep **Start monitoring automatically when I sign in to Windows** selected.
 4. Open Network Knight. Choose **Central server + this computer's agent**, enter your lab name, and create your administrator username and password (12+ characters).
@@ -52,17 +75,6 @@ For complete controls, permissions and status messages, see **[How to use Beta 2
 | Linux | Agent source is available for manual deployment; the Windows installer does not apply and physical Linux acceptance testing remains pending |
 
 For a lab deployment, start with the **[multi-computer setup guide](app/QUICK_START.md#additional-computers-on-the-lab-network)**. Give each device a friendly name and asset tag. Configure HTTPS and approved firewall access on the central server; setup does not do those steps automatically. Connection observations are not packet capture.
-
-## Project folders
-
-| Folder | Who it is for | What's inside |
-| --- | --- | --- |
-| **[downloads/](downloads/)** | Users and testers | The current Beta 2 ZIP and download instructions |
-| **[app/](app/)** | Developers | Current Beta 2 source, tests, installer scripts and operating guides |
-| **[docs/](docs/)** | Team and reviewers | Documentation index, design references, reports and project planning |
-| **[archive/](archive/)** | Historical reference | Alpha 1–5, the original AI beta, older screenshots, prototypes and starters |
-
-You do not need anything from **archive** to install Beta 2. Developers: start with the [app README](app/README.md) and [source map](app/SOURCE%20MAP.md).
 
 ## Beta status
 
