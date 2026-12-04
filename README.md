@@ -10,11 +10,22 @@ A Gannon University senior-design project built with **FastAPI, React and SQLite
 
 **One ZIP includes the installer, required runtime, source code and instructions.** Use this download for testing the current build; GitHub's green **Code → Download ZIP** also includes historical releases and developer files.
 
-1. Download the Beta 2 ZIP above. Right-click it and choose **Extract All**.
-2. Open the extracted folder and run **01 - INSTALL NETWORK KNIGHT** (type: Application).
-3. Keep **Start monitoring automatically when I sign in to Windows** selected. Finish setup and open Network Knight.
-4. Choose **Central server + this computer's agent**. Enter your lab name, create your administrator username/password, and click **Save setup and start monitoring**.
-5. Sign in when the browser opens. Start with **Agent health**, then **Event logs**, **Alerts** and **Network connections**.
+## How to install
+
+**Requirements:** Windows 10/11 x64 and a web browser. The installer includes Python, FastAPI, the built React dashboard and the required Isolation Forest libraries. No CMD, separate Python/Node installation or dependency download is needed for the included monitoring components.
+
+1. Click the **Download Network Knight Beta 2** link above. Use this package instead of downloading the entire repository.
+2. Right-click the downloaded ZIP and choose **Extract All**. Open the extracted folder.
+3. Double-click **01 - INSTALL NETWORK KNIGHT** (type: **Application**). Windows may hide the `.exe` extension. Do not open the Python source files in Extras.
+4. Follow the installer. Keep **Start monitoring automatically when I sign in to Windows** selected, then finish and open Network Knight.
+5. For your main computer, choose **Central server + this computer's agent** in **Setup**.
+6. Enter a company/lab name, choose an administrator username and a password of at least **12 characters**, and confirm the password. There is no shared default account.
+7. Keep port **8787**. If an older server is already using it, choose **8788** or stop the older server first.
+8. Click **Save setup and start monitoring**. Wait for the local agent to check in, then sign in with your new account when the browser opens.
+
+If the browser does not open, check the status message in the Network Knight control window and select **Open dashboard** when available. The default local address is **http://127.0.0.1:8787/**; use your chosen port if you changed it.
+
+This beta is unsigned. Follow your organization's software-approval process if Windows blocks installation; do not disable antivirus. The installed application is named **Network Knight Beta AI**, while this download is called **Beta 2**.
 
 **[Full setup and troubleshooting](network_knight_beta2/QUICK_START.md)** · **[What changed](network_knight_beta2/CHANGELOG.md)** · **[Verification record](network_knight_beta2/INSTALLER_VERIFICATION.md)**
 
@@ -39,15 +50,32 @@ No CMD, separate Python or Node.js installation is required. The installer inclu
 
 Beta 2 builds on the team's AI beta at commit `685a52b`. It retains real Windows collection, enrolled device identities, agent health, active connection observations, alerts, persistent history and the existing AI components. **No simulated dashboard data, shared default password or pretrained threat model is bundled.** Optional Ollama models are a separate installation.
 
-## Using it day to day
+## How to use
 
-Open **Network Knight** from the desktop or Start menu to check status or open the dashboard. Closing the browser/control window leaves monitoring running. Select **Stop monitoring** to stop it; uncheck automatic startup if it should stay off after the next sign-in.
+1. **Open the app:** use the Network Knight desktop or Start menu shortcut. Select **Open dashboard** and sign in. You do not need to run the installer again.
+2. **Check monitoring:** open **Agent health** as a dashboard administrator. Confirm the computer's identity, recent check-in and individual source status. Connected does not mean every source is readable.
+3. **Find logs:** open **Event logs**, search for a message/account/action, and use the available filters to narrow the results. Expand an event to read its original evidence and check its device and timestamp.
+4. **Choose your log view:** **All history** shows retained records; **This tab's session** limits the view to the current tab's session. Administrators can select **Start session from zero** to reset that view. Previous records remain in All history; this does not delete them.
+5. **Investigate alerts:** open **Alerts** and select **Inspect evidence**. With analyst/admin access, use **Acknowledge** when you begin reviewing, **Resolve** when your investigation is complete, or **Reopen** if further work is needed. These buttons change the alert's workflow status; they do not repair the computer or turn antivirus back on.
+6. **Check connections:** administrators can open **Network connections** to inspect the selected computer's active socket observations. These are snapshots, not packet capture or a complete browsing history.
+7. **Stop or resume:** use **Stop monitoring** or **Start monitoring** in the native control window. Closing the browser or control window leaves monitoring running. Uncheck automatic startup if it should stay off after the next Windows sign-in.
 
-The default local dashboard is **http://127.0.0.1:8787/**. If an older server already occupies that port, choose **8788** during setup or stop the older server first. The control window's **Open dashboard** button uses your configured address.
+Only real collected events appear. A new installation can initially be empty, and ordinary activity may not create alerts. If expected logs are missing, check source health before assuming the system is fully monitoring that source.
 
-Windows access and dashboard roles are separate. Some Windows Security logs require administrator permission; normal sign-in startup does not silently elevate. Read source health and use **Restart with administrator access** when authorized. A connected agent can still have unavailable sources.
+### Status and permissions
 
-Data is kept under `%LOCALAPPDATA%\NetworkKnightBeta\Data`. Stop monitoring before backing up this entire folder. Uninstall preserves it; older Alpha/Beta folders are not automatically migrated. Never upload this folder or device credentials to GitHub.
+| Status or problem | What to do |
+| --- | --- |
+| Starting / Waiting | Allow startup to complete; check the server address, connection and certificate if it remains waiting. |
+| Running | The agent has checked in. Review individual sources in Agent health as well. |
+| Attention | Read the reported source or upload error; some monitoring may still work. |
+| Error | Read the message and use **Open diagnostic log**, correct the setup and start again. |
+| Stopped | Monitoring is off; saved records remain. Use **Start monitoring** to resume. |
+| Windows Security source denied | Use **Restart with administrator access** when authorized, or ask the lab administrator for log-reading permission. |
+
+Dashboard roles and Windows privileges are separate. Normal sign-in startup uses your Windows account permissions and does not silently elevate. Agent-health and connection-management screens require a dashboard administrator account. Viewer accounts cannot acknowledge or resolve alerts.
+
+Data is retained under `%LOCALAPPDATA%\NetworkKnightBeta\Data`. Stop monitoring before backing up the entire folder. Uninstall preserves it. Keep this folder, its logs and enrollment credentials out of GitHub.
 
 ## Monitoring other computers
 
