@@ -1,0 +1,24 @@
+Network Knight Beta AI Installer 1
+
+This application includes the official Python 3.13.17 Windows x64 embedded
+runtime, distributed by the Python Software Foundation. Its license is included
+in the runtime directory.
+
+Python dependencies are listed with exact versions in requirements-lock.txt and
+BUILD_MANIFEST.json. Their distribution metadata and included licenses are kept
+under runtime/Lib/site-packages/*.dist-info. This includes scikit-learn, NumPy,
+SciPy, joblib, threadpoolctl, cloudpickle, FastAPI, Starlette, Uvicorn, psutil,
+Pydantic, HTTPX and their dependencies. React, React DOM, scheduler and lucide
+licenses are included under app/third-party in the installation (third-party in
+the source distribution).
+
+The setup program is built with Inno Setup 7.1.1. The source compiler is not
+installed on end-user computers. See https://jrsoftware.org/ for its license.
+
+Official build-tool sources:
+https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip
+https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe
+
+The downloaded Python executable and Inno Setup distribution had valid
+Authenticode signatures from Python Software Foundation and Pyrsys B.V.
+The Network Knight launcher and resulting setup executable are not code-signed.

@@ -1,78 +1,87 @@
 # Network Knight
 
-Cybersecurity monitoring senior design project at Gannon University, built with **FastAPI, React and SQLite**.
+**Real security logs. Recognizable computers. One monitoring dashboard.**
 
-**Current runnable release: [AlphaBuild 5](network_knight_alphabuild5/).** One central dashboard receives real security logs, agent health and active network connections from individually enrolled computers. This build prepares an 8–9 computer closed-network lab. No simulated dashboard logs, shared default password or trained AI model are bundled.
+A Gannon University senior-design project built with **FastAPI, React and SQLite**, with rule-based alerts and an experimental Isolation Forest component.
 
-## What changed in AlphaBuild 5
+## Start here — Beta 2 for Windows
 
-- **Admin agent-health dashboard:** view connected, delayed, disconnected and never-connected computers together. Last heartbeat, last log, queued records, collector errors and health history are separate, so a reachable computer is not mistaken for a fully working collector.
-- **Recognizable machine identities:** give each computer a friendly name, unique asset tag, room and assigned person/team. Discovered hostname, IP, OS and agent version remain available. Logs, alerts and connection observations link to the authenticated enrollment; users do not need to recognize MAC addresses.
-- **Active connections per computer:** an admin-only TCP/UDP view shows local/remote endpoints, process/PID when available, timestamps, stale/limited states and interface counters. This samples active sockets; it is not packet capture or a complete traffic history.
-- **Independent heartbeats and network reads:** slow OS log queries do not block these loops. Contact is normally checked every 15 seconds plus request time; delayed begins at 45 seconds and disconnected at the configured deadline, 90 seconds by default.
-- **Installation binding and replacement:** each agent keeps a persistent installation ID. Reuse of a credential by a different clean installation is rejected. An admin can replace an installation while preserving its evidence.
-- **Closed-network setup:** target-specific offline package preparation, package-hash checks, no-index installation, HTTPS instructions and a restricted LAN firewall example. The new [closed-network guide](network_knight_alphabuild5/CLOSED_NETWORK.md) covers one server plus 8–9 agents, naming, upgrade and acceptance testing.
+### [Download Network Knight Beta 2](https://github.com/kosse001/SeniorDesign/raw/refs/heads/main/downloads/Network-Knight-Beta-2.zip)
 
-Alpha 5 retains Alpha 4's company-scoped viewer/analyst/admin accounts, persistent outboxes and retry deduplication, detection rules, health/response notifications, event/session browsing, investigation notes, reports, normalized evidence exchange and optional local AI workflows.
+**One ZIP includes the installer, required runtime, source code and instructions.** Use this download for testing the current build; GitHub's green **Code → Download ZIP** also includes historical releases and developer files.
 
-**AI remains optional and starts unconfigured.** Deterministic security rules operate without a model. The current anomaly baseline uses median/MAD statistics; it is not Isolation Forest. Model selection, genuine labeled-data evaluation and real inference validation remain project work.
+1. Download the Beta 2 ZIP above. Right-click it and choose **Extract All**.
+2. Open the extracted folder and run **01 - INSTALL NETWORK KNIGHT** (type: Application).
+3. Keep **Start monitoring automatically when I sign in to Windows** selected. Finish setup and open Network Knight.
+4. Choose **Central server + this computer's agent**. Enter your lab name, create your administrator username/password, and click **Save setup and start monitoring**.
+5. Sign in when the browser opens. Start with **Agent health**, then **Event logs**, **Alerts** and **Network connections**.
 
-## Start the current build on Windows
+**[Full setup and troubleshooting](network_knight_beta2/QUICK_START.md)** · **[What changed](network_knight_beta2/CHANGELOG.md)** · **[Verification record](network_knight_beta2/INSTALLER_VERIFICATION.md)**
 
-1. Install Python 3.11 or 3.12 with the Windows Python launcher, then extract the repository.
-2. If an older Network Knight server uses port 8787, stop that terminal with Ctrl+C. Keep its data.
-3. Open `network_knight_alphabuild5/` and run **Start-Network-Knight.cmd**. Use **Run as administrator** for Windows Security log access. A repository download needs internet once to install pinned Python dependencies.
-4. On first launch, create your company and administrator account in the terminal. Sign in at **http://127.0.0.1:8787/** when the browser opens.
-5. Open **Agent health** to check connection and collector status, then **Event logs**, **Alerts** or **Network connections**. Keep the terminal open while monitoring.
+After extraction, there are only three top-level items:
 
-The production React dashboard is included; Node.js is only needed to rebuild it. Dashboard admin access comes from your signed-in role, not terminal elevation. Closing the browser does not stop monitoring. This build does not install a Windows boot service; start it again after a restart.
+```text
+01 - INSTALL NETWORK KNIGHT.exe   ← Run this to install
+02 - START HERE.txt               ← Short instructions
+Extras/                          ← Optional help and developer source
+```
 
-For multiple computers, follow the [closed-network setup guide](network_knight_alphabuild5/CLOSED_NETWORK.md). Run the full server on the central computer and **Configure-Agent.cmd / Start-Agent.cmd** on each remote endpoint. Each computer needs its own enrollment credential. Remote connections require verified HTTPS.
+No CMD, separate Python or Node.js installation is required. The installer includes Python, the FastAPI server, the built React dashboard and Isolation Forest dependencies. The native application is named **Network Knight Beta AI**; **Beta 2** identifies this packaged release.
 
-For disconnected installation, prepare a wheelhouse on an internet-connected staging computer with **Prepare-Offline-Bundle.cmd** or `tools/prepare_offline.py`, matching the target Python version and OS. Downloading this GitHub repository alone does not include the wheelhouse or Python installer. The locally verified offline package targeted **Windows x64 / Python 3.10**; the guide explains preparing other targets.
+## What changed in Beta 2
 
-See the [full release README](network_knight_alphabuild5/README.md) for collector controls, Linux agents, optional AI, email and backups. A clean Alpha 5 starts empty. To retain Alpha 4 history, follow the explicit stopped-backup migration steps in the closed-network guide; older release folders remain unchanged.
+- **Simpler installation:** one self-contained Windows installer and one clearly organized download.
+- **Visible monitoring status:** a native control window shows startup, connection and collector errors, plus dashboard, start/stop and diagnostic-log controls.
+- **Automatic sign-in startup:** monitoring starts in the background when the user signs in, without keeping a terminal open.
+- **Complete dependencies:** fixes the original beta's missing Isolation Forest installation dependencies and includes the built React dashboard.
+- **Safer lifecycle:** duplicate-start protection, busy-port feedback, graceful shutdown and upgrade/uninstall behavior that preserves saved logs.
+- **Clear instructions:** separate guidance for first-time users, additional computers, troubleshooting and developers.
 
-## Verification and remaining lab work
+Beta 2 builds on the team's AI beta at commit `685a52b`. It retains real Windows collection, enrolled device identities, agent health, active connection observations, alerts, persistent history and the existing AI components. **No simulated dashboard data, shared default password or pretrained threat model is bundled.** Optional Ollama models are a separate installation.
 
-The [December 2, 2026 verification report](network_knight_alphabuild5/VERIFICATION.md) records:
+## Using it day to day
 
-- **33 passing Python tests**, including access controls, device identity, migration, telemetry validation, offline setup and nine concurrent logical agents.
-- **Nine logical agents / 180 isolated test events**, with separate authenticated ownership and contact status. Fixtures never populate the live dashboard.
-- Windows source-mapping tests, a production React/TypeScript build, nine authenticated browser screens and six mobile layouts.
-- **154 genuine Windows events and 401 real sockets** in the initial HTTPS verification observation. Socket counts naturally change over time. The unavailable Security channel was correctly reported as degraded.
-- Clean offline server and agent installations using local packages. Python must be installed separately.
+Open **Network Knight** from the desktop or Start menu to check status or open the dashboard. Closing the browser/control window leaves monitoring running. Select **Stop monitoring** to stop it; uncheck automatic startup if it should stay off after the next sign-in.
 
-These checks do **not** establish an 8–9 physical-computer deployment, a real Linux journal collection run, external email delivery, live language-model output quality, trained-model threat accuracy or sustained throughput/latency targets. Physical lab acceptance remains required. This is a senior-design alpha, not a production-ready multi-company service.
+The default local dashboard is **http://127.0.0.1:8787/**. If an older server already occupies that port, choose **8788** during setup or stop the older server first. The control window's **Open dashboard** button uses your configured address.
 
-For implementation details and the professor's requirements, see the [architecture and requirement mapping](network_knight_alphabuild5/ARCHITECTURE.md), [revised requirements (Word)](docs/planning/Network_Knight_Revised_Requirements.docx), and [team project tracker](docs/planning/PROJECT_TRACKER.md). Publishing a build does not automatically mark the team's acceptance targets complete.
+Windows access and dashboard roles are separate. Some Windows Security logs require administrator permission; normal sign-in startup does not silently elevate. Read source health and use **Restart with administrator access** when authorized. A connected agent can still have unavailable sources.
 
-## Build versions
+Data is kept under `%LOCALAPPDATA%\NetworkKnightBeta\Data`. Stop monitoring before backing up this entire folder. Uninstall preserves it; older Alpha/Beta folders are not automatically migrated. Never upload this folder or device credentials to GitHub.
 
-| Release | Scope |
+## Monitoring other computers
+
+Use one central server and enroll each additional computer separately. Give devices friendly names and asset tags so users can identify them without recognizing MAC addresses.
+
+On the central server, configure HTTPS sharing with the lab's server certificate, private key and trusted CA. Install the same package on each additional Windows computer in **Agent only** mode, with the central server's HTTPS address and that computer's own credential. Then verify device identity, connection and source health from the central dashboard.
+
+Follow the **[multi-computer setup steps](network_knight_beta2/QUICK_START.md#additional-computers-on-the-lab-network)** and **[closed-network reference](network_knight_beta2/CLOSED_NETWORK.md)**. Localhost is not a remote server address. Setup does not automatically change firewall rules or certificate trust stores. Active connections are sampled sockets, not packet capture.
+
+## Tested behavior and remaining work
+
+The [verification record](network_knight_beta2/INSTALLER_VERIFICATION.md) documents **43 passing backend/setup tests** and installed-app checks for real Windows collection, startup, duplicate launches, a busy port, graceful/immediate stop, upgrade and uninstall. The archive is checked for its clean three-item layout and an installer checksum matching the tested executable.
+
+This is a **beta for supervised testing**, with a much simpler first-time experience. It is not yet a production security product:
+
+- The installer is unsigned. Actual Windows sign-out/reboot, a fresh second computer and a physical multi-computer HTTPS deployment still need acceptance testing.
+- Automatic startup runs after user sign-in, with that user's permissions; it is not a boot-time Windows service.
+- Bundling Isolation Forest does not establish its detection accuracy. Original-beta issues involving repeated socket observations, score attribution, historical-event interactions and training controls remain [documented follow-up work](network_knight_beta2/CHANGELOG.md#remaining-work).
+- A browser telemetry receiving API exists, but no browser extension/proxy collector is bundled. Socket observations alone do not provide full browsing URLs or TLS-warning evidence.
+
+## Source and older releases
+
+| Location | Purpose |
 | --- | --- |
-| [AlphaBuild 5](network_knight_alphabuild5/) | Current release: admin fleet health, friendly machine identities, active socket observations, independent heartbeats and closed-network/offline setup. |
-| [AlphaBuild 4](network_knight_alphabuild4/) | Enrolled agents, company access, health/SLA notifications, investigation, reports, rule management and optional AI integration. |
-| [AlphaBuild 3](network_knight_alphabuild3/) | Earlier local Windows build with session logs, administrator-approved resets and workstation-lock detection. |
-| [AlphaBuild 2](network_knight_alphabuild2/) | Unified startup, system status, notifications and saved component controls. |
-| [AlphaBuild 1](network_knight_alphabuild1/) | Initial local monitoring release, preserved for reference. |
+| [downloads/](downloads/) | Current user-facing Beta 2 download and its checksum |
+| [network_knight_beta2/](network_knight_beta2/) | Current source, tests, installer code and documentation |
+| [Original AI beta ZIP](Network_Knight_BETA-AI.zip) | Teammate's original AI beta, preserved unchanged |
+| [Alpha 5](network_knight_alphabuild5/) | Earlier fleet-health, machine-identity and active-connection build |
+| [Alpha 4](network_knight_alphabuild4/) | Earlier multi-device, company-access and response-management build |
+| [Alpha 3](network_knight_alphabuild3/) · [Alpha 2](network_knight_alphabuild2/) · [Alpha 1](network_knight_alphabuild1/) | Earlier local monitoring releases |
+| [docs/](docs/) | Historical reports, design documents and project planning |
+| [assets/screenshots/](assets/screenshots/) · [archive/](archive/) | Earlier screenshots, prototypes and starters |
 
-Earlier numbered builds are preserved unchanged. AlphaBuild 4 matches the personal project repository release at commit `c0dca4943e270a5c0a9e91a1329e3285fd2be683`.
-
-## Repository guide
-
-| Location | Contents |
-| --- | --- |
-| [network_knight_alphabuild5/](network_knight_alphabuild5/) | Current source, launchers, agents, tests, built dashboard and operating instructions |
-| [docs/](docs/) | Documentation index and historical project material |
-| [docs/reports/](docs/reports/) | Reports, earlier professor FAQ and team guide |
-| [docs/design/](docs/design/) | Earlier system design and diagrams |
-| [docs/planning/](docs/planning/) | Project overview, revised requirements and team tracker |
-| [assets/screenshots/](assets/screenshots/) | Historical demonstration screenshots |
-| [archive/starters/](archive/starters/) | Original source/starter ZIPs |
-| [archive/prototypes/](archive/prototypes/) | Earlier prototypes and placeholder files |
-
-Historical reports, designs and screenshots may describe previous implementations or proposed features. Use the current release's README, architecture and verification report for implemented behavior. Keep local logs, databases, credentials, certificate keys, environment files and installed dependencies out of GitHub.
+Developers: start with the **[Beta 2 source README](network_knight_beta2/README.md)** and **[source map](network_knight_beta2/SOURCE%20MAP.md)**. Existing historical releases are preserved. Historical reports may describe previous behavior or proposed functionality; use Beta 2's quick start and verification record for this build.
 
 ## Team
 
