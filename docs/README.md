@@ -1,8 +1,19 @@
-# Project documentation
+# Documentation
 
-For current installation and runtime behavior, use the [AlphaBuild 5 README](../network_knight_alphabuild5/README.md), [architecture and requirement mapping](../network_knight_alphabuild5/ARCHITECTURE.md), and [verification report](../network_knight_alphabuild5/VERIFICATION.md). The older FAQ and documents below preserve previous builds and planning history; they are not a replacement for the current operating instructions.
+## Current Beta 2 guides
 
-See the [closed-network deployment guide](../network_knight_alphabuild5/CLOSED_NETWORK.md) for one central server and 8–9 endpoint agents, offline installation and migration.
+| I want to... | Read this |
+| --- | --- |
+| Install and start monitoring | [Quick start and troubleshooting](../app/QUICK_START.md) |
+| Learn the dashboard controls | [How to use](../app/README.md#how-to-use) |
+| Add another computer | [Multi-computer setup](../app/QUICK_START.md#additional-computers-on-the-lab-network) |
+| See what changed | [Beta 2 changelog](../app/CHANGELOG.md) |
+| Check what was tested | [Installer verification and limitations](../app/INSTALLER_VERIFICATION.md) |
+| Find implementation files | [Source map](../app/SOURCE%20MAP.md) and [developer instructions](../app/README.md#developer-rebuild) |
+
+## Project records and earlier documents
+
+The reports, diagrams and planning files below preserve earlier project stages and proposed features. Their dates/titles do not mean every proposal is implemented in Beta 2. Use the current guides above for installation and verified behavior. Historical application versions are in [archive/releases](../archive/releases/).
 
 ## Earlier build FAQ
 

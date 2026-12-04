@@ -1,5 +1,7 @@
 # Network Knight — Version 1: real local monitoring
 
+> **Archived release.** For the current installer and instructions, use [Network Knight Beta 2](../../../downloads/README.md). This build is preserved for historical reference.
+
 FastAPI + React + SQLite. The dashboard displays actual observations from this laptop. There are no simulation buttons, seeded records, sample endpoints, lab login endpoints, sample assets, manual log uploads, or file/folder monitors.
 
 ## Exact Windows  setup

@@ -1,5 +1,7 @@
 # Network Knight AlphaBuild 5 · closed-network lab setup
 
+> **Beta 2 installer users:** start with the [current multi-computer setup steps](QUICK_START.md#additional-computers-on-the-lab-network). The manual Python/wheelhouse/CMD instructions below are inherited from Alpha 5; Beta 2 already bundles its runtime. The certificate and restricted-network guidance remains a developer reference.
+
 Use one central server and one agent on every monitored computer. For **nine computers total**, the server's automatically started local agent plus eight remote agents gives nine entries. If the server is separate from the monitored lab, enroll all nine remote computers instead. No cloud service is required for collection, detection, sign-in or dashboard viewing.
 
 ```mermaid

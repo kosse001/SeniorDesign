@@ -27,8 +27,8 @@ This beta is unsigned. Follow your organization's software-approval process if W
 4. Open **Alerts → Inspect evidence** to investigate. Analysts/admins can **Acknowledge**, **Resolve** or **Reopen** an alert; these actions record investigation progress, not remediation of the computer.
 5. Use the control window's **Stop monitoring** or **Start monitoring** as needed. Closing the browser leaves monitoring running.
 
-For all usage details, permissions and status messages, see [How to use](../network_knight_beta2/README.md#how-to-use). For additional computers and troubleshooting, follow the [setup guide](../network_knight_beta2/QUICK_START.md).
+For all usage details, permissions and status messages, see [How to use](../app/README.md#how-to-use). For additional computers and troubleshooting, follow the [setup guide](../app/QUICK_START.md).
 
 The package includes optional developer source under Extras. `SHA256SUMS.txt` is integrity information, not a program to run. Test installers and separate source-only downloads are excluded from this folder.
 
-Read the [verification record and limitations](../network_knight_beta2/INSTALLER_VERIFICATION.md) before lab testing.
+Read the [verification record and limitations](../app/INSTALLER_VERIFICATION.md) before lab testing.

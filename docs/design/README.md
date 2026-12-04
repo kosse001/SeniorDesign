@@ -2,7 +2,7 @@
 
 [System design document](Network_Knight_System_Design.md)
 
-These design artifacts were created for earlier project stages, including the Node.js prototype and planned capabilities. The current FastAPI/React implementation is documented in the [alpha build](../../network_knight_alphabuild2/README.md).
+These design artifacts were created for earlier project stages, including the Node.js prototype and planned capabilities. The current FastAPI/React implementation is documented in the [Beta 2 source](../../app/README.md).
 
 | Diagram | Preview | Vector source |
 | --- | --- | --- |

@@ -1,5 +1,7 @@
 # Network Knight — local monitoring with one setup-and-start command
 
+> **Archived release.** For the current installer and instructions, use [Network Knight Beta 2](../../../downloads/README.md). This build is preserved for historical reference.
+
 FastAPI + React + SQLite, actual local Windows events, actual Defender/firewall observations, and visible component health. No simulated security logs, lab endpoints, sample generators, manual log uploads or file/folder monitoring.
 
 ## One command for a general user

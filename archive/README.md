@@ -1,14 +1,14 @@
-# Historical source material
+# Archive — previous builds and project history
 
-The supported runnable application is [network_knight_alphabuild2](../network_knight_alphabuild2/README.md).
+**Looking to install Network Knight? [Start with the current Beta 2 download](../downloads/README.md).** Nothing in this archive is required for that installation.
 
-## Starter archives
+This folder preserves earlier work for review and comparison. Older instructions, screenshots and sample data may describe superseded behavior; they do not establish the capabilities or monitoring state of Beta 2.
 
-- [FastAPI/React starter ZIP](starters/Network_Knight_FastAPI_React_Starter.zip)
-- [Earlier source ZIP](starters/network-knight-source.zip)
+| Folder | Contents |
+| --- | --- |
+| [releases/](releases/) | Alpha 1–5 and the team's original AI-beta ZIP |
+| [screenshots/](screenshots/) | Earlier demonstration screenshots, clearly labeled historical |
+| [starters/](starters/) | Original starter/source ZIPs |
+| [prototypes/](prototypes/) | Early placeholder pages and prototype files |
 
-These original archives are preserved unchanged for reference. They can contain older implementations, sample data or instructions superseded by the current alpha build.
-
-## Prototype placeholders
-
-[test.html](prototypes/test.html), [test1.html](prototypes/test1.html), and [demo-build-local](prototypes/demo-build-local) are small earlier placeholder files, preserved unchanged. They are not the current app entry points.
+All historical application code and binary files are retained. Repository links and navigation notices have been updated to reflect the archive locations. For today's installation, operating instructions and source, use [downloads](../downloads/), the [quick start](../app/QUICK_START.md) and [app](../app/).

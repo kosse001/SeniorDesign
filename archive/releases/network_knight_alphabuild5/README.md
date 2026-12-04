@@ -1,5 +1,7 @@
 # Network Knight · AlphaBuild 5
 
+> **Archived release.** For the current installer and instructions, use [Network Knight Beta 2](../../../downloads/README.md). This build is preserved for historical reference.
+
 **Real security events. Multiple enrolled computers. One company-scoped dashboard.**
 
 Network Knight is a FastAPI + React monitoring application for the senior-design project. Alpha 5 adds an admin fleet-health screen, friendly machine identities and active network-connection observations for an 8–9 computer closed-network lab. It retains authenticated Windows/Linux agents, company roles, alerts, response policies and optional local AI. SQLite persists the evidence and configuration.
